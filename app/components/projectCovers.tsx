@@ -28,6 +28,12 @@ const SCREENSHOTS: Record<string, StaticImageData> = {
   "audio-bpm-detector": shotBpm,
 };
 
+// Covers served from the project's own live site instead of a local file.
+// Ronin Zero's cover is its hero key art, which the live site already hosts.
+const REMOTE_SHOTS: Record<string, string> = {
+  "ronin-zero": "https://ronin-zero-xi.vercel.app/assets/img/hero-poster.webp",
+};
+
 // How wide the image is drawn, so the browser picks the right file size.
 // Spread: the cover column of the home page grid (~440px on desktop, full
 // width when stacked). Hero: the right half of the case study's split header
@@ -53,7 +59,7 @@ type Props = {
 
 export default function ProjectCover({ project, variant = "spread" }: Props) {
   const { slug, title, live, source, coverCode } = project;
-  const shot = SCREENSHOTS[slug];
+  const shot = SCREENSHOTS[slug] ?? REMOTE_SHOTS[slug];
 
   return (
     <StyledBrowser>
