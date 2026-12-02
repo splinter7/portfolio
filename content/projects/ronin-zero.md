@@ -9,19 +9,6 @@ year: 2026
 role: Designer / director
 ---
 
----
-
-title: Ronin Zero
-summary: An AI-driven design experiment exploring whether a structured UI Pipeline could turn a simple creative brief into a distinctive, cinematic game landing page.
-order: 1
-stack: [HTML, CSS, JavaScript]
-source: https://github.com/splinter7/ronin-zero
-live: https://ronin-zero-xi.vercel.app/
-year: 2026
-role: Design Direction / Pipeline Development
-
----
-
 ## Overview
 
 Ronin Zero is a landing page for a fictional indie dark-fantasy game.
