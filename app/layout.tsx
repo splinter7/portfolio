@@ -27,8 +27,8 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Stewart Small - Technical Lead | Full-Stack Engineer",
-  description: "Portfolio of Stewart Small - Building fast, accessible, high-quality web experiences with a focus on frontend craft, UX polish and AI-driven products.",
+  title: "Stewart Small - Technical Lead | Design Engineer",
+  description: "Portfolio of Stewart Small - Technical Lead and Design Engineer building polished, interactive web experiences and AI-assisted design workflows.",
 };
 
 export default function RootLayout({

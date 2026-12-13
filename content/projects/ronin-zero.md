@@ -1,6 +1,6 @@
 ---
 title: Ronin Zero
-summary: A cinematic, single-page landing site for a fictional indie dark-fantasy game — an early test of whether my UI Pipeline could output good design and layout on a single page.
+summary: A cinematic landing page designed and built with UI Pipeline, my five-phase Claude-skills workflow. I directed the brief and refined the output; the pipeline generated a tokenized design system and passed its own audit and browser-testing phases.
 order: 1
 stack: [HTML, CSS, JavaScript]
 source: https://github.com/splinter7/ronin-zero

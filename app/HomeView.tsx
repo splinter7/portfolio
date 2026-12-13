@@ -10,7 +10,7 @@ import { trackEvent } from "./components/trackEvent";
 import ScrollSection, {
   ScrollSectionProvider,
 } from "./components/ScrollSection";
-import { FaEnvelope, FaGithub, FaLinkedin } from "react-icons/fa";
+import { FaEnvelope, FaGithub, FaLinkedin, FaPen } from "react-icons/fa";
 import type { ProjectMeta } from "./projects/content";
 import {
   StyledMain,
@@ -42,15 +42,16 @@ const TECH_ROWS = [
   ["JavaScript (ES6+)", "HTML5", "CSS3"],
   ["React", "Express.js", "Node.js"],
   ["Next.js", "Vite", "Vercel"],
+  ["Claude Code", "Cursor", "GSAP"],
 ];
 
 const JOBS = [
   {
     role: "Software Engineer II",
     company: "Angi",
-    dates: "Oct 2025 – Present",
+    dates: "Oct 2025 – Nov 2026",
     location: "Toronto",
-    text: "Shipped a premium sponsored placement solution for Instapro, contributing €4M+ in revenue; designed LaunchDarkly experiments and built Redshift dashboards from Snowplow data to guide product decisions.",
+    text: "Shipped a premium sponsored placement solution for Instapro, contributing €4M+ in revenue; designed LaunchDarkly experiments, analyzed behavior through Snowplow, and built Redshift dashboards for reporting on experiment and behavior data.",
   },
   {
     role: "Technical Lead",
@@ -116,12 +117,12 @@ export default function HomeView({ projects }: { projects: ProjectMeta[] }) {
               <TypingMotif />
               <StyledName>Stewart Small</StyledName>
               <StyledTitle>
-                Technical Lead · Frontend-Focused Full-Stack Engineer
+                Technical Lead · Design Engineer
               </StyledTitle>
               <StyledHeroFoot>
                 <StyledSubtitle>
-                  I build fast, accessible, high-quality web experiences, with
-                  a particular focus on UX polish.
+                  I build polished, interactive web experiences — and design
+                  the AI-assisted workflows that help teams ship them faster.
                 </StyledSubtitle>
                 <StyledHeroLinks>
                   <StyledHeroLink
@@ -139,6 +140,14 @@ export default function HomeView({ projects }: { projects: ProjectMeta[] }) {
                     {...trackEvent("contact", { channel: "linkedin", location: "hero" })}
                   >
                     <FaLinkedin size={16} aria-hidden /> LinkedIn
+                  </StyledHeroLink>
+                  <StyledHeroLink
+                    href="https://stewartsmall.substack.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    {...trackEvent("contact", { channel: "substack", location: "hero" })}
+                  >
+                    <FaPen size={16} aria-hidden /> Writing
                   </StyledHeroLink>
                   <StyledHeroLink
                     href={EMAIL}
@@ -159,15 +168,26 @@ export default function HomeView({ projects }: { projects: ProjectMeta[] }) {
                 <StyledText>
                   I’m a full-stack engineer and technical lead with 13+ years of
                   experience building web applications, from early startup
-                  sites to high-traffic marketplaces. My focus is the frontend:
-                  turning designs into fast, accessible interfaces and caring
-                  about the details that make them feel finished. Most recently at Angi, I shipped a sponsored
-                  placement solution contributing €4M+ in revenue, pairing
-                  feature development with experimentation rigor. At HomeStars,
-                  I grew from Software Engineer to Technical Lead over 7+ years,
-                  owning team delivery while staying hands-on across APIs,
-                  performance, accessibility, and security. I’m especially
-                  excited about AI-driven products.
+                  sites to high-traffic marketplaces. My focus is the frontend
+                  and the design details that make interfaces feel finished:
+                  fast, accessible, and polished. Most recently at Angi, I
+                  shipped a sponsored placement solution contributing €4M+ in
+                  revenue, pairing feature development with experimentation
+                  rigor. At HomeStars, I grew from Software Engineer to
+                  Technical Lead over 7+ years, owning team delivery while
+                  staying hands-on across APIs, performance, accessibility, and
+                  security.
+                </StyledText>
+                <StyledText>
+                  Lately my focus is AI-assisted design and development. I
+                  created UI Pipeline, a five-phase workflow that uses
+                  specialized Claude skills to design, build, polish, and audit
+                  interfaces, and Zoetra, an agent crew for animation
+                  production. My role in both is direction and refinement —
+                  setting the brief, structuring the workflow, and evaluating
+                  output against design criteria — because output quality isn’t
+                  the same as process quality, and human checkpoints are where
+                  taste and judgment live.
                 </StyledText>
 
                 <StyledTechLabel>
@@ -182,6 +202,10 @@ export default function HomeView({ projects }: { projects: ProjectMeta[] }) {
                     </StyledTechRow>
                   ))}
                 </StyledTechRows>
+                <StyledTechLabel>
+                  Also working familiarity with Figma and Contentful (headless
+                  CMS).
+                </StyledTechLabel>
               </StyledSectionBody>
             </StyledSection>
           </ScrollSection>
