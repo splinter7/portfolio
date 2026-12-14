@@ -1,7 +1,7 @@
 ---
 title: React Wasps
 summary: A simple React app showcasing some animated flying wasps.
-order: 4
+order: 5
 stack: [React, Vite, GSAP, styled-components, Web Audio API]
 source: https://github.com/splinter7/React-Wasps
 live: https://react-wasps.vercel.app/

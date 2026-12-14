@@ -98,16 +98,18 @@ export default function ProjectSpread({ project, flip = false }: Props) {
                 <FiGlobe size={18} aria-hidden />
               </a>
             )}
-            <a
-              href={source}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${title}: source code on GitHub`}
-              title="Source on GitHub"
-              {...trackEvent("source", { project: slug, location: "home" })}
-            >
-              <FaGithub size={18} aria-hidden />
-            </a>
+            {source && (
+              <a
+                href={source}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${title}: source code on GitHub`}
+                title="Source on GitHub"
+                {...trackEvent("source", { project: slug, location: "home" })}
+              >
+                <FaGithub size={18} aria-hidden />
+              </a>
+            )}
           </StyledIconLinks>
         </StyledSpreadActions>
       </div>

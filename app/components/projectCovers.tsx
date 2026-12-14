@@ -67,7 +67,7 @@ export default function ProjectCover({ project, variant = "spread" }: Props) {
         <StyledBrowserDots>
           <span />
         </StyledBrowserDots>
-        <StyledBrowserAddress>{address(live ?? source)}</StyledBrowserAddress>
+        <StyledBrowserAddress>{address(live ?? source ?? "")}</StyledBrowserAddress>
       </StyledBrowserBar>
       <StyledBrowserView>
         {shot ? (

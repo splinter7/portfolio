@@ -102,14 +102,16 @@ export default function CaseStudyView({ study, next }: Props) {
                     <FiArrowUpRight size={16} aria-hidden /> Live site
                   </a>
                 )}
-                <a
-                  href={source}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  {...trackEvent("source", { project: slug, location: "case-study" })}
-                >
-                  <FaGithub size={14} aria-hidden /> Source on GitHub
-                </a>
+                {source && (
+                  <a
+                    href={source}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    {...trackEvent("source", { project: slug, location: "case-study" })}
+                  >
+                    <FaGithub size={14} aria-hidden /> Source on GitHub
+                  </a>
+                )}
               </StyledFactLinks>
             </div>
           </StyledFacts>

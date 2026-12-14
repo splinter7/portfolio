@@ -22,7 +22,7 @@ export type ProjectMeta = {
   summary: string;
   order: number;
   stack: string[];
-  source: string;
+  source?: string;
   live?: string;
   year?: string;
   role?: string;
@@ -63,7 +63,7 @@ function parseFile(file: string): { meta: ProjectMeta; body: string } {
   const { data, content } = matter(raw);
   const slug = file.replace(/\.md$/, "");
 
-  for (const key of ["title", "summary", "source"] as const) {
+  for (const key of ["title", "summary"] as const) {
     if (typeof data[key] !== "string" || !data[key].trim()) {
       fail(file, `front matter needs a "${key}"`);
     }
@@ -93,7 +93,7 @@ function parseFile(file: string): { meta: ProjectMeta; body: string } {
       summary: data.summary,
       order: typeof data.order === "number" ? data.order : 99,
       stack: data.stack.map(String),
-      source: data.source,
+      source: data.source || undefined,
       live: data.live || undefined,
       year: data.year != null ? String(data.year) : undefined,
       role: data.role || undefined,
