@@ -6,6 +6,7 @@ import shotJCarousel from "@/public/images/projects/jcarousel.jpg";
 import shotWasps from "@/public/images/projects/react-wasps.jpg";
 import shotBpm from "@/public/images/projects/audio-bpm-detector.jpg";
 import shotAtlas from "@/public/images/projects/ATLAS-Financial-cover.jpg";
+import shotPalate from "@/public/images/projects/palate.jpg";
 import {
   StyledBrowser,
   StyledBrowserBar,
@@ -28,6 +29,7 @@ const SCREENSHOTS: Record<string, StaticImageData> = {
   "react-wasps": shotWasps,
   "audio-bpm-detector": shotBpm,
   "atlas-financial": shotAtlas,
+  palate: shotPalate,
 };
 
 // Covers served from the project's own live site instead of a local file.
@@ -43,6 +45,11 @@ const REMOTE_SHOTS: Record<string, string> = {
 const SIZES = {
   spread: "(max-width: 768px) calc(100vw - 40px), (max-width: 960px) 55vw, 440px",
   hero: "(max-width: 768px) calc(100vw - 40px), (max-width: 960px) calc(100vw - 64px), 520px",
+};
+
+// Address bar text for projects with no public site or repo.
+const LOCAL_ADDRESSES: Record<string, string> = {
+  palate: "localhost:4321",
 };
 
 // "https://j-carousel.vercel.app/" -> "j-carousel.vercel.app"
@@ -69,7 +76,7 @@ export default function ProjectCover({ project, variant = "spread" }: Props) {
         <StyledBrowserDots>
           <span />
         </StyledBrowserDots>
-        <StyledBrowserAddress>{address(live ?? source ?? "")}</StyledBrowserAddress>
+        <StyledBrowserAddress>{address(live ?? source ?? LOCAL_ADDRESSES[slug] ?? "")}</StyledBrowserAddress>
       </StyledBrowserBar>
       <StyledBrowserView>
         {shot ? (

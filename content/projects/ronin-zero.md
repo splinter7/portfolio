@@ -1,7 +1,7 @@
 ---
 title: Ronin Zero
 summary: A cinematic landing page designed and built with UI Pipeline, my five-phase Claude-skills workflow. I directed the brief and refined the output; the pipeline generated a tokenized design system and passed its own audit and browser-testing phases.
-order: 1
+order: 2
 stack: [HTML, CSS, JavaScript]
 source: https://github.com/splinter7/ronin-zero
 live: https://ronin-zero-xi.vercel.app/

@@ -89,31 +89,33 @@ export default function CaseStudyView({ study, next }: Props) {
                 </StyledFactStack>
               </dd>
             </div>
-            <div>
-              <dt>Links</dt>
-              <StyledFactLinks>
-                {live && (
-                  <a
-                    href={live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    {...trackEvent("live-site", { project: slug, location: "case-study" })}
-                  >
-                    <FiArrowUpRight size={16} aria-hidden /> Live site
-                  </a>
-                )}
-                {source && (
-                  <a
-                    href={source}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    {...trackEvent("source", { project: slug, location: "case-study" })}
-                  >
-                    <FaGithub size={14} aria-hidden /> Source on GitHub
-                  </a>
-                )}
-              </StyledFactLinks>
-            </div>
+            {(live || source) && (
+              <div>
+                <dt>Links</dt>
+                <StyledFactLinks>
+                  {live && (
+                    <a
+                      href={live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      {...trackEvent("live-site", { project: slug, location: "case-study" })}
+                    >
+                      <FiArrowUpRight size={16} aria-hidden /> Live site
+                    </a>
+                  )}
+                  {source && (
+                    <a
+                      href={source}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      {...trackEvent("source", { project: slug, location: "case-study" })}
+                    >
+                      <FaGithub size={14} aria-hidden /> Source on GitHub
+                    </a>
+                  )}
+                </StyledFactLinks>
+              </div>
+            )}
           </StyledFacts>
 
           {/* Markdown rendered at build time from content/projects/*.md

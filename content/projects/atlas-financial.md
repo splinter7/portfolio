@@ -1,7 +1,7 @@
 ---
 title: ATLAS Financial
 summary: A second test of my UI pipeline — could it carry one design idea from a landing page through a set of dashboards without losing it along the way?
-order: 2
+order: 3
 stack: [HTML, CSS, JavaScript]
 live: https://atlasfinancial-test.vercel.app/
 year: 2026
