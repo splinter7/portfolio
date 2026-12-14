@@ -43,4 +43,4 @@ The main area requiring refinement was motion design. Some animations and transi
 
 The experiment was successful. The pipeline produced a cohesive, cinematic landing page from a relatively simple brief, demonstrating that a structured AI workflow can move beyond generic website patterns.
 
-The next step is to extend the experiment across multiple pages, testing whether the pipeline can maintain design consistency and quality as the complexity of a website grows.
+That next step became ATLAS Financial: the same pipeline, asked to carry one design idea from a landing page through a set of dashboards. It kept the design together — even if, as that case study admits, it has yet to find a signature of its own.
