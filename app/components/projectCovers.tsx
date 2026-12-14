@@ -77,7 +77,8 @@ export default function ProjectCover({ project, variant = "spread" }: Props) {
             fill
             sizes={SIZES[variant]}
             quality={85}
-            placeholder="blur"
+            // Static imports carry their own blur preview; remote URLs don't.
+            placeholder={typeof shot === "string" ? "empty" : "blur"}
             // The case study hero is the page's main image: preload it and
             // load it immediately. Home page spreads lazy-load as you scroll.
             preload={variant === "hero"}
