@@ -264,7 +264,8 @@ export const StyledProse = styled.article`
     color: var(--color-ink);
   }
 
-  img {
+  img,
+  video {
     display: block;
     max-width: 100%;
     height: auto;

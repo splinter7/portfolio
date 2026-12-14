@@ -1,7 +1,7 @@
 ---
 title: Audio BPM Detector
 summary: A browser tempo tool redesigned to feel warmer and more human, built around a vintage cassette and a swinging metronome.
-order: 3
+order: 4
 stack: [JavaScript, Web Audio API, Vite, Vercel Functions]
 source: https://github.com/splinter7/bpm-detector-redesign
 live: https://bpm-detector-redesign.vercel.app/

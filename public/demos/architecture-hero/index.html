@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Evenfall · Concept hero built from Palate references</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500&family=Cormorant+Garamond:wght@400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root { --cream: #f1ebe0; --night: #0f1418; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--night); color: var(--cream); font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; font-size: 12px; letter-spacing: .06em; }
+  a { color: inherit; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+  a:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
+  .hero { position: relative; min-height: max(100svh, 560px); overflow: hidden; display: flex; flex-direction: column; }
+  .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(10,15,20,.55), rgba(10,15,20,0) 38%, rgba(10,15,20,0) 80%, rgba(10,15,20,.65)); }
+  header, .lead, footer { position: relative; z-index: 1; }
+  header, footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 32px; padding: 28px 40px; text-transform: uppercase; }
+  header { align-items: center; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand svg { width: 40px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+  .brand b { display: block; font-family: "Bricolage Grotesque", Inter, system-ui, sans-serif; font-weight: 500; font-size: 28px; line-height: 1; letter-spacing: -.01em; text-transform: none; }
+  .brand small { display: block; margin-top: 5px; font-size: 11px; letter-spacing: 0; display: flex; justify-content: space-between; }
+  .brand i { font-style: normal; }
+  header ul { display: flex; gap: 36px; list-style: none; }
+  .lead { text-align: center; padding: 0 24px; text-shadow: 0 1px 24px rgba(10,15,20,.55); }
+  h1 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 400; font-size: clamp(40px, min(5vw, 8.4vh), 84px); line-height: 1; letter-spacing: -.01em; }
+  .links span { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+  .links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px 40px; margin-top: 18px; text-transform: uppercase; }
+  footer { margin-top: auto; }
+  @media (min-width: 1100px) { .lead { margin-top: -28px; } }
+  .rise { animation: rise 1.1s cubic-bezier(.16,.84,.24,1) both; animation-delay: calc(var(--i) * 90ms); }
+  @keyframes rise { from { opacity: 0; transform: translateY(56px); } }
+  @media (prefers-reduced-motion: reduce) { .rise { animation: none; } }
+  @media (max-width: 700px) {
+    .hero { min-height: 100svh; }
+    .photo { position: relative; order: 2; height: auto; aspect-ratio: 4 / 3; margin-top: 40px; object-position: 50% 60%; }
+    .hero::after { display: none; }
+    header, footer { padding: 20px; }
+    header ul { width: 100%; justify-content: space-between; gap: 12px; }
+    .lead { margin-top: auto; padding-top: 40px; }
+    footer { order: 3; }
+  }
+</style>
+</head>
+<body>
+<main class="hero">
+  <img class="photo" src="/demos/architecture-hero/house.webp" srcset="/demos/architecture-hero/house-1600.webp 1600w, /demos/architecture-hero/house.webp 2688w" sizes="(max-width: 700px) 132vw, 100vw" alt="A two-storey house at dusk, its windows lit, under a wide cloudy sky">
+  <header class="rise" style="--i:0">
+    <div class="brand" role="img" aria-label="Evenfall Architects">
+      <svg viewBox="0 13 40 25" aria-hidden="true"><path d="M9 25a11 11 0 0 1 22 0"/><path d="M2 25h36M9 31h22M15 37h10"/></svg>
+      <p><b>Evenfall</b><small><i>A</i><i>r</i><i>c</i><i>h</i><i>i</i><i>t</i><i>e</i><i>c</i><i>t</i><i>s</i></small></p>
+    </div>
+    <ul><li>Houses</li><li>Studio</li><li>Journal</li><li>Contact</li></ul>
+  </header>
+  <div class="lead">
+    <h1 class="rise" style="--i:1">Homes for the<br>last hour of light.</h1>
+    <p class="links rise" style="--i:2"><span>View the house</span><span>Start a conversation</span></p>
+  </div>
+  <footer class="rise" style="--i:3">
+    <span>Study 01 · Family house · Dusk elevation · Stone, render, metal roof</span>
+    <span>Concept, not a real studio · AI-generated image · <a href="/projects/palate">About this concept</a></span>
+  </footer>
+</main>
+</body>
+</html>

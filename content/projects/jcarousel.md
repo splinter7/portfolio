@@ -1,7 +1,7 @@
 ---
 title: JCarousel JavaScript Carousel Library
 summary: A dependency-free JavaScript carousel that loops infinitely, keeping five items in view with the centre item as the current selection.
-order: 4
+order: 5
 stack: [JavaScript, HTML, CSS]
 source: https://github.com/splinter7/JCarousel
 live: https://j-carousel.vercel.app/

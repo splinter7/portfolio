@@ -1,6 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Static concept pages in public/demos, served without "index.html".
+  async rewrites() {
+    return [
+      { source: "/demos/:name", destination: "/demos/:name/index.html" },
+    ];
+  },
   compiler: {
     styledComponents: true,
   },
