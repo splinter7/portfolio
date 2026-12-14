@@ -41,3 +41,5 @@ The idea held. Page after page, ATLAS still feels like the same place — the sa
 That said, it still feels a little safe. The system is consistent, but ATLAS does not yet have a signature — one visual idea that could only belong to it. The test proved the pipeline can keep a design together; the next step would be giving it an identity worth keeping.
 
 Ronin Zero showed the pipeline could find a look. ATLAS showed it could keep one.
+
+I wrote more about what running the pipeline taught me in [Building UI with an AI Pipeline](https://stewartsmall.substack.com/p/building-ui-with-an-ai-pipeline).
