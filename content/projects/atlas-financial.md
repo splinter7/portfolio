@@ -1,6 +1,6 @@
 ---
 title: ATLAS Financial
-summary: A multi-page wealth dashboard built with my UI pipeline to test whether one design idea could hold together beyond a single landing page.
+summary: A second test of my UI pipeline — could it carry one design idea from a landing page through a set of dashboards without losing it along the way?
 order: 2
 stack: [HTML, CSS, JavaScript]
 live: https://atlasfinancial-test.vercel.app/
@@ -10,38 +10,32 @@ role: Designer / director
 
 ## Overview
 
-ATLAS is a fictional personal-wealth product: a landing page that opens into an overview dashboard, a searchable portfolio of twenty holdings, and a goals page with a working what-if calculator.
+ATLAS is a fictional personal-wealth product: a landing page that opens into a small set of dashboards.
 
-Ronin Zero asked whether my UI pipeline could design one distinctive page. ATLAS asks the harder question: can it carry the same idea through several pages, each with a different job, without the design starting to drift?
+Ronin Zero was my first test of the UI pipeline, and it only had to design one page. ATLAS is the deeper test. I wanted to see whether the pipeline could continue a design idea across several pages, instead of starting over each time a new screen appeared.
 
 ## The challenge
 
-Finance dashboards have two easy failure modes. They either turn into a dense trading terminal, or they flatten into the same grey cards every generated dashboard seems to arrive with.
+That is where generated design usually falls apart. One screen looks considered, then the next arrives with a slightly different mood — different spacing, different emphasis, a colour that was not there before. Each page might be fine on its own, but together they stop feeling like one product.
 
-ATLAS also had to feel like one product across very different screens. The landing page sells calm. The overview summarises. The portfolio page has to handle search, filters, sorting, and a detail view for every holding. The goals page has to make a trade-off — save more, arrive sooner — feel like a number instead of a guess.
-
-And underneath the design, the numbers had to agree. A beautiful dashboard whose totals change from page to page is not a product. It is a picture of one.
+Finance makes that harder. Dashboards in this space tend to fall into one of two looks: a dense trading terminal, or the same flat grey cards every generated dashboard seems to arrive with. I wanted neither. ATLAS needed to feel calm, precise, and a little bit editorial — more like a private bank statement than an app trying to excite you.
 
 ## Approach
 
-The idea the pipeline had to hold onto was written down first, in a design file every later screen had to read: a dark navy room with one warm light. Champagne gold is the only accent. Green and red mean performance and nothing else. Numbers are tabular everywhere, so columns of money line up.
+The pipeline sets the design language before it designs any page, and every page after that has to follow it rather than invent its own. For ATLAS that language was simple: a dark navy room with one warm light. Champagne gold is the only accent. Green and red are kept strictly for gains and losses, so colour always means something.
 
-The landing page and the dashboard speak in two registers of that same language. The landing page is editorial — large serif headlines, generous space, hairline rules. The app is more disciplined — tighter panels, small mono labels, numbers as the heroes. Same palette, same labels, same chart look, so entering ATLAS feels like opening the statement the first page promised, rather than landing in a different tool.
+The landing page and the dashboards speak in two registers of that same language. The landing page is editorial — large serif headlines, generous space, fine hairline rules. Inside, the design gets quieter and more disciplined, with the numbers given room to lead. Different energy, same family. Moving from one to the other should feel like opening the statement the first page promised.
 
 ## Design decisions
 
-**One statement, not four tools.** Every page answers part of the same question: what do I own, how is it doing, and is it enough? The overview leads with the total, the return, and the allocation. The portfolio page breaks that total into holdings. The goals page turns it into dates. The headings change; the statement underneath does not.
+**Calm over terminal.** Nothing in ATLAS shouts. The gold is used sparingly, the panels are separated by hairlines instead of heavy shadows, and the loudest thing on any screen is the figure you came to see.
 
-**The numbers reconcile.** The sample portfolio totals $1,233,155 on the landing page, the overview, and the portfolio page. The five allocation slices add up to that total, the two goals add up to it as well, and the $4,200 retirement contribution plus $1,500 emergency-fund contribution match the $5,700 saved each month on the goals page. That consistency is the part of the test I cared about most.
+**Consistency over novelty.** Each new page was not allowed to show off. If a screen needed a new idea, it had to come from the design language that was already established. That restraint is really what was being tested.
 
-**Interactions do real work.** Search, asset-class filters, and sorting recompute the holdings summary as you use them, and the filter chips and allocation donut stay in sync. Opening a holding shows its price history, cost basis, return, and weight. On the goals page, moving a contribution slider updates the projected date, the chart, and the year-by-year table together. Nothing is a screenshot pretending to be a product.
-
-**Calm over terminal.** Green and red are reserved strictly for gains and losses, always with a plus or minus sign beside them. Gold means "you can act on this." Charts are quiet — dashed gridlines, minimal axes — and each one has a text equivalent for assistive technology.
+**One product, two registers.** The landing page sells a feeling; the dashboards have to earn trust. Letting those two moods differ, while keeping the palette, labels, and chart style shared, is what makes it read as one product instead of a marketing page glued to an app.
 
 ## Outcome
 
-The design idea survived the extra pages. The landing page, dashboards, tables, drawer, and calculator all read as one product, and the sample data holds together wherever you check it.
-
-It is not perfectly consistent, and that is useful too. The "Try the calculator" links land at the top of the goals page instead of at the calculator, and the allocation donut opens on a different default depending on the page. Small things, but exactly the kind of drift a multi-page test is meant to catch — and a reminder that the pipeline still benefits from a human audit at the end.
+The idea held. Page after page, ATLAS still feels like the same place — the same navy, the same gold, the same quiet confidence. That was the point of the test: not whether the pipeline could design a dashboard, but whether it could remember what it had already decided.
 
 Ronin Zero showed the pipeline could find a look. ATLAS showed it could keep one.
