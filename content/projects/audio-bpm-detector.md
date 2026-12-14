@@ -1,40 +1,44 @@
 ---
 title: Audio BPM Detector
-summary: A beat detection app that analyzes audio files and outputs BPM.
-order: 4
+summary: A tempo tool redesigned with my AI UI pipeline — starting from the generic dark-and-neon direction the pipeline generated, then directed by hand to a line-drawn cassette and metronome that match my portfolio.
+order: 2
 stack: [JavaScript, Web Audio API, Vite, Vercel Functions]
-source: https://github.com/splinter7/frontend-audio-processor
-live: https://frontend-audio-processor.vercel.app/
+source: https://github.com/splinter7/bpm-detector-redesign
+live: https://bpm-detector-redesign.vercel.app/
 year: 2026
+role: Designer / director
 ---
 
 ## Overview
 
-Drop in an audio file and get its tempo in beats per minute. The same detection code runs in three places: in the browser (the default), as an optional server-side analysis on Vercel, and as a command-line tool.
+Drop in an audio file and get its tempo in beats per minute — then check it by ear and eye: play the track, watch a metronome needle swing on the detected beats, and see those beats marked on the waveform. Analysis runs in the browser by default, so files are never uploaded; the same detection code also powers an optional server endpoint and a CLI.
+
+This project is also a record of how I work with AI design tools. The first direction my pipeline generated was competent and generic. The shipped design is what happened after I directed it.
 
 ## The challenge
 
-Tempo detection works on raw audio samples, and there's a lot of them: a three-minute stereo track at 44.1 kHz is about 16 million samples. The tool had to stay fast enough to feel instant in a browser, while handling the formats people actually have (MP3, WAV, OGG, FLAC, WebM).
+The original tool worked but looked like everything else: a dark card, a circular visualizer, and the BPM — the whole point of the tool — set small. When I ran it through my UI pipeline, the generated design system proposed more of the same: a dark OLED theme, indigo and play-green, display type, and a feature-showcase page pattern. For a single-job utility, that is decoration in search of a product.
 
-There was also a privacy question. People's audio files are their own, so uploading them by default felt wrong.
+There was a correctness problem too. Testing with a synthetic 124 BPM click track, the detector reported 165.
 
 ## Approach
 
-All three entry points share one module, `bpm.js`. It takes decoded audio, mixes stereo down to mono by averaging the two channels, and downsamples to about 11 kHz before handing the samples to the `music-tempo` library for beat detection. Beats show up as low-frequency energy changes, so keeping only every fourth sample loses little that matters for tempo and makes analysis far cheaper.
+I kept the generated design system in the repo as background and wrote a `DESIGN.md` that overrides it wherever they differ. The cassette follows an illustration of mine — clear shell, low label across the reels, finely wound pale tape — drawn in ink on clean paper to match my portfolio. The metronome and a large tabular number are the result. Cobalt marks action and liveness; rust marks the beat; handwritten type appears only on the cassette label, where the filename is written.
 
-Decoding is the only part that differs. The browser uses the Web Audio API's `decodeAudioData`, while the CLI and the serverless function use a Node implementation of the same API.
+Every readout shows real data: length, decoded sample rate, channels, beats found. No decorative serial numbers, no fake labels, no staged progress percentages — progress is real or indeterminate.
 
 ## Design decisions
 
-**Analyse on the device by default.** Files are processed in the browser and never leave it. Server analysis is opt-in, behind an "Analyze on server" switch.
+**Line drawing over quieter or louder directions.** “Quiet signal” lost the charm of the reference illustration; “Mixtape print” was less light and airy than the portfolio. The chosen direction keeps the cassette as the largest object on the page.
 
-**Respect the platform limit instead of fighting it.** Vercel caps request bodies at about 4.5 MB, so the server endpoint accepts files up to 4 MB. It streams the multipart upload, counts bytes as they arrive, discards anything past the limit, and checks the file is audio before decoding.
+**Side by side, with a docked player.** A single column put the BPM below the fold; a floating player looked disconnected; a two-row player made the page bigger than the job. The cassette and tempo panel sit side by side, with one slim player bar — modelled on my playlist app — carrying transport, waveform with beat dots, volume, and replace.
 
-**Clear errors.** When there's no detectable beat, the app says so ("the audio might be too short or have no clear beat") instead of returning a meaningless number.
+**Motion that obeys the object.** Tape winds from the left reel to the right as the track plays, including when seeking, conserving tape area rather than radius. The reels turn at a constant speed — the take-up reel faster — and deliberately do not scale with BPM. The needle does the tempo work, swinging on the detected beat grid; ½ and 2× move the number, needle, markers, and optional click track together. With `prefers-reduced-motion`, reels and needle stop but playback continues.
 
-**One core, three shells.** Keeping detection in a single pure module meant the CLI, the web app and the API stay consistent, and fixes land everywhere at once.
+**Fix the number before styling it.** The detector downsamples audio to about 11 kHz for speed, but the tempo library's defaults assume 44.1 kHz, so its timing constants described the wrong durations. Scaling them to the effective sample rate fixed the skew, and tests now pin 120 and 124 BPM click tracks at 44.1 kHz and 48 kHz to within 1 BPM.
+
+**Private by default.** Files are analysed in the browser. Server analysis is opt-in, capped at 4 MB, and the UI says plainly when waveform and beat markers aren't available from that path.
 
 ## Outcome
 
-A small, deployable tool with a private-by-default browser flow, an optional server path and a CLI. For the best results it needs a few seconds of audio with a clear beat.
-
+A small tool with a point of view: my illustration as the player, a metronome as the result, and a number you can verify by ear, eye, and test. The generic generated direction is still in the repo — the difference between it and the shipped design is the human direction: choosing, rejecting, and setting rules the agents then worked within.
