@@ -5,6 +5,7 @@ import type { ProjectMeta } from "../projects/content";
 import shotJCarousel from "@/public/images/projects/jcarousel.jpg";
 import shotWasps from "@/public/images/projects/react-wasps.jpg";
 import shotBpm from "@/public/images/projects/audio-bpm-detector.jpg";
+import shotAtlas from "@/public/images/projects/ATLAS-Financial-cover.jpg";
 import {
   StyledBrowser,
   StyledBrowserBar,
@@ -26,6 +27,7 @@ const SCREENSHOTS: Record<string, StaticImageData> = {
   jcarousel: shotJCarousel,
   "react-wasps": shotWasps,
   "audio-bpm-detector": shotBpm,
+  "atlas-financial": shotAtlas,
 };
 
 // Covers served from the project's own live site instead of a local file.
