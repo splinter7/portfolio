@@ -15,6 +15,8 @@ Drop in an audio file and get its tempo in beats per minute — then check it by
 
 This project is also a record of how I work with AI design tools. The first direction my pipeline generated was competent and generic. The shipped design is what happened after I directed it.
 
+See the before and after: [the original version](https://frontend-audio-processor.vercel.app/) → [the redesign](https://bpm-detector-redesign.vercel.app/).
+
 ## The challenge
 
 The original tool worked but looked like everything else: a dark card, a circular visualizer, and the BPM — the whole point of the tool — set small. When I ran it through my UI pipeline, the generated design system proposed more of the same: a dark OLED theme, indigo and play-green, display type, and a feature-showcase page pattern. For a single-job utility, that is decoration in search of a product.
